@@ -266,7 +266,7 @@ class Outpost(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 allowlists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OutpostAllowlistArgs', 'OutpostAllowlistArgsDict']]]]] = None,
+                 allowlists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OutpostAllowlistArgs', 'OutpostAllowlistArgsDict', 'outputs.OutpostAllowlist']]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -277,7 +277,7 @@ class Outpost(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OutpostAllowlistArgs', 'OutpostAllowlistArgsDict']]]] allowlists: Upstream endpoints the outpost is allowed to reach. Replaced wholesale on every apply: removing the blocks (or setting `allowlist = []`) clears the allowlist, which leaves the outpost able to reach nothing.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OutpostAllowlistArgs', 'OutpostAllowlistArgsDict', 'outputs.OutpostAllowlist']]]] allowlists: Upstream endpoints the outpost is allowed to reach. Replaced wholesale on every apply: removing the blocks (or setting `allowlist = []`) clears the allowlist, which leaves the outpost able to reach nothing.
         :param pulumi.Input[_builtins.str] description: Free-form description. Removing it from config clears the stored description.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Arbitrary key/value labels. Replaced wholesale on every apply: removing the map (or setting `labels = {}`) clears them.
         :param pulumi.Input[_builtins.str] name: Human-readable outpost name.
@@ -307,7 +307,7 @@ class Outpost(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 allowlists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OutpostAllowlistArgs', 'OutpostAllowlistArgsDict']]]]] = None,
+                 allowlists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OutpostAllowlistArgs', 'OutpostAllowlistArgsDict', 'outputs.OutpostAllowlist']]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -342,7 +342,7 @@ class Outpost(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            allowlists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OutpostAllowlistArgs', 'OutpostAllowlistArgsDict']]]]] = None,
+            allowlists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OutpostAllowlistArgs', 'OutpostAllowlistArgsDict', 'outputs.OutpostAllowlist']]]]] = None,
             connected: pulumi.Input[Optional[_builtins.bool]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             credential: pulumi.Input[Optional[_builtins.str]] = None,
@@ -359,7 +359,7 @@ class Outpost(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OutpostAllowlistArgs', 'OutpostAllowlistArgsDict']]]] allowlists: Upstream endpoints the outpost is allowed to reach. Replaced wholesale on every apply: removing the blocks (or setting `allowlist = []`) clears the allowlist, which leaves the outpost able to reach nothing.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OutpostAllowlistArgs', 'OutpostAllowlistArgsDict', 'outputs.OutpostAllowlist']]]] allowlists: Upstream endpoints the outpost is allowed to reach. Replaced wholesale on every apply: removing the blocks (or setting `allowlist = []`) clears the allowlist, which leaves the outpost able to reach nothing.
         :param pulumi.Input[_builtins.bool] connected: Whether the outpost is currently connected.
         :param pulumi.Input[_builtins.str] created_at: Creation timestamp.
         :param pulumi.Input[_builtins.str] credential: Enrollment credential returned once at creation. Never returned on subsequent reads.

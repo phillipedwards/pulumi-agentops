@@ -13,7 +13,7 @@ import * as utilities from "./utilities";
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
- * import * as agentops from "@pulumi/agentops";
+ * import * as agentops from "@phillipedwards/pulumi-agentops";
  *
  * // Self-contained incident pipeline: Terraform deploys the orchestrator from the
  * // worker catalog, creates the specialist agents (and their LLM credential), then

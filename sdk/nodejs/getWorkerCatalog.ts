@@ -13,7 +13,7 @@ import * as utilities from "./utilities";
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
- * import * as agentops from "@pulumi/agentops";
+ * import * as agentops from "@phillipedwards/pulumi-agentops";
  *
  * // Worker/agent templates available to deploy.
  * const all = agentops.getWorkerCatalog({});
@@ -42,7 +42,7 @@ export interface GetWorkerCatalogResult {
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
- * import * as agentops from "@pulumi/agentops";
+ * import * as agentops from "@phillipedwards/pulumi-agentops";
  *
  * // Worker/agent templates available to deploy.
  * const all = agentops.getWorkerCatalog({});

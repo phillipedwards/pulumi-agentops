@@ -11,7 +11,7 @@ import * as utilities from "./utilities";
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
- * import * as agentops from "@pulumi/agentops";
+ * import * as agentops from "@phillipedwards/pulumi-agentops";
  *
  * // Attach an authored skill to an agent. Omit pin_version to float on the latest
  * // published version, or set it to a published version number to pin the agent.

@@ -1,4 +1,4 @@
-module github.com/komodorio/pulumi-agentops/examples
+module github.com/phillipedwards/pulumi-agentops/examples
 
 go 1.26.6
 

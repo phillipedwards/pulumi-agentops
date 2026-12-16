@@ -11,7 +11,7 @@ import * as utilities from "./utilities";
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
- * import * as agentops from "@pulumi/agentops";
+ * import * as agentops from "@phillipedwards/pulumi-agentops";
  *
  * // An API key bound to a service account. API keys cannot be updated in place;
  * // changing any argument replaces the key. The secret is returned only once.

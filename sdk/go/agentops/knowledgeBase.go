@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/komodorio/pulumi-agentops/sdk/go/agentops/internal"
+	"github.com/phillipedwards/pulumi-agentops/sdk/go/agentops/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -20,7 +20,7 @@ import (
 //
 // import (
 //
-//	"github.com/komodorio/pulumi-agentops/sdk/go/agentops"
+//	"github.com/phillipedwards/pulumi-agentops/sdk/go/agentops"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )

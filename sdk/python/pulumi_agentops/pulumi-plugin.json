@@ -1,5 +1,6 @@
 {
   "resource": true,
   "name": "agentops",
-  "version": "1.0.0-alpha.0+dev"
+  "version": "1.0.0-alpha.0+dev",
+  "server": "https://github.com/phillipedwards/pulumi-agentops/releases/download/v${VERSION}/"
 }
