@@ -29,6 +29,7 @@ permissions:
 
 env:
   PULUMI_CONVERTER_TERRAFORM_VERSION: 1.4.0
+  PULUMI_KUBERNETES_PLUGIN_VERSION: 4.34.2
   # `make schema` exports PULUMI_HOME=$(WORKING_DIR)/.pulumi, and runs with automatic plugin
   # acquisition disabled. The converter therefore has to be installed into that same PULUMI_HOME,
   # not the default ~/.pulumi, or tfgen panics with "no converter plugin found".
@@ -76,6 +77,11 @@ jobs:
 
       - name: Install terraform converter plugin
         run: pulumi plugin install converter terraform "$PULUMI_CONVERTER_TERRAFORM_VERSION"
+
+      # Example conversion maps kubernetes_* resources in the upstream docs only when this plugin
+      # is present; without it the generated schema differs from the committed one.
+      - name: Install kubernetes resource plugin
+        run: pulumi plugin install resource kubernetes "$PULUMI_KUBERNETES_PLUGIN_VERSION"
 
       - name: Generate schema
         run: make schema
