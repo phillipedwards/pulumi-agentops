@@ -1,5 +1,5 @@
 {
-    "name": "@pulumi/agentops",
+    "name": "@phillipedwards/pulumi-agentops",
     "version": "1.0.0-alpha.0+dev",
     "description": "A Pulumi package for creating and managing Komodor AgentOps resources.",
     "keywords": [
@@ -8,7 +8,7 @@
         "category/cloud"
     ],
     "homepage": "https://komodor.com",
-    "repository": "https://github.com/komodorio/pulumi-agentops",
+    "repository": "https://github.com/phillipedwards/pulumi-agentops",
     "license": "Apache-2.0",
     "scripts": {
         "build": "tsc"
@@ -23,6 +23,7 @@
     "pulumi": {
         "resource": true,
         "name": "agentops",
-        "version": "1.0.0-alpha.0+dev"
+        "version": "1.0.0-alpha.0+dev",
+        "server": "https://github.com/phillipedwards/pulumi-agentops/releases/download/v${VERSION}/"
     }
 }

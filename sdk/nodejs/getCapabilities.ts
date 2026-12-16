@@ -13,7 +13,7 @@ import * as utilities from "./utilities";
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
- * import * as agentops from "@pulumi/agentops";
+ * import * as agentops from "@phillipedwards/pulumi-agentops";
  *
  * // All authorization capabilities known to the account.
  * const all = agentops.getCapabilities({});
@@ -42,7 +42,7 @@ export interface GetCapabilitiesResult {
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
- * import * as agentops from "@pulumi/agentops";
+ * import * as agentops from "@phillipedwards/pulumi-agentops";
  *
  * // All authorization capabilities known to the account.
  * const all = agentops.getCapabilities({});

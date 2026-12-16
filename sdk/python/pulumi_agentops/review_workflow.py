@@ -299,7 +299,7 @@ class ReviewWorkflow(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  base_branch_filter: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 repos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReviewWorkflowRepoArgs', 'ReviewWorkflowRepoArgsDict']]]]] = None,
+                 repos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReviewWorkflowRepoArgs', 'ReviewWorkflowRepoArgsDict', 'outputs.ReviewWorkflowRepo']]]]] = None,
                  reviewer_agent_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -346,7 +346,7 @@ class ReviewWorkflow(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] base_branch_filter: Only review pull requests targeting this base branch. Reviews all branches when omitted. Changing it forces a new workflow.
         :param pulumi.Input[_builtins.str] name: Human-readable workflow name. Server-assigned when omitted. Changing it forces a new workflow.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ReviewWorkflowRepoArgs', 'ReviewWorkflowRepoArgsDict']]]] repos: GitHub repositories this workflow reviews. Changing them forces a new workflow.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ReviewWorkflowRepoArgs', 'ReviewWorkflowRepoArgsDict', 'outputs.ReviewWorkflowRepo']]]] repos: GitHub repositories this workflow reviews. Changing them forces a new workflow.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] reviewer_agent_ids: IDs of the reviewer agents that run against matching pull requests. Changing them forces a new workflow.
         :param pulumi.Input[_builtins.str] status: Lifecycle status. Newly created workflows start as `draft`; set to `active` or `paused` to publish or suspend the workflow. One of `draft`, `active`, `paused`.
         """
@@ -412,7 +412,7 @@ class ReviewWorkflow(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  base_branch_filter: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 repos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReviewWorkflowRepoArgs', 'ReviewWorkflowRepoArgsDict']]]]] = None,
+                 repos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReviewWorkflowRepoArgs', 'ReviewWorkflowRepoArgsDict', 'outputs.ReviewWorkflowRepo']]]]] = None,
                  reviewer_agent_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -449,11 +449,11 @@ class ReviewWorkflow(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             base_branch_filter: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
-            manual_setups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReviewWorkflowManualSetupArgs', 'ReviewWorkflowManualSetupArgsDict']]]]] = None,
+            manual_setups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReviewWorkflowManualSetupArgs', 'ReviewWorkflowManualSetupArgsDict', 'outputs.ReviewWorkflowManualSetup']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             repo_count: pulumi.Input[Optional[_builtins.int]] = None,
-            repo_statuses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReviewWorkflowRepoStatusArgs', 'ReviewWorkflowRepoStatusArgsDict']]]]] = None,
-            repos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReviewWorkflowRepoArgs', 'ReviewWorkflowRepoArgsDict']]]]] = None,
+            repo_statuses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReviewWorkflowRepoStatusArgs', 'ReviewWorkflowRepoStatusArgsDict', 'outputs.ReviewWorkflowRepoStatus']]]]] = None,
+            repos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReviewWorkflowRepoArgs', 'ReviewWorkflowRepoArgsDict', 'outputs.ReviewWorkflowRepo']]]]] = None,
             reviewer_agent_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -467,11 +467,11 @@ class ReviewWorkflow(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] base_branch_filter: Only review pull requests targeting this base branch. Reviews all branches when omitted. Changing it forces a new workflow.
         :param pulumi.Input[_builtins.str] created_at: Creation timestamp.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ReviewWorkflowManualSetupArgs', 'ReviewWorkflowManualSetupArgsDict']]]] manual_setups: Manual webhook setup instructions for repositories the server could not configure automatically.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ReviewWorkflowManualSetupArgs', 'ReviewWorkflowManualSetupArgsDict', 'outputs.ReviewWorkflowManualSetup']]]] manual_setups: Manual webhook setup instructions for repositories the server could not configure automatically.
         :param pulumi.Input[_builtins.str] name: Human-readable workflow name. Server-assigned when omitted. Changing it forces a new workflow.
         :param pulumi.Input[_builtins.int] repo_count: Number of repositories configured on the workflow.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ReviewWorkflowRepoStatusArgs', 'ReviewWorkflowRepoStatusArgsDict']]]] repo_statuses: Observed webhook status for each configured repository.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ReviewWorkflowRepoArgs', 'ReviewWorkflowRepoArgsDict']]]] repos: GitHub repositories this workflow reviews. Changing them forces a new workflow.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ReviewWorkflowRepoStatusArgs', 'ReviewWorkflowRepoStatusArgsDict', 'outputs.ReviewWorkflowRepoStatus']]]] repo_statuses: Observed webhook status for each configured repository.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ReviewWorkflowRepoArgs', 'ReviewWorkflowRepoArgsDict', 'outputs.ReviewWorkflowRepo']]]] repos: GitHub repositories this workflow reviews. Changing them forces a new workflow.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] reviewer_agent_ids: IDs of the reviewer agents that run against matching pull requests. Changing them forces a new workflow.
         :param pulumi.Input[_builtins.str] status: Lifecycle status. Newly created workflows start as `draft`; set to `active` or `paused` to publish or suspend the workflow. One of `draft`, `active`, `paused`.
         :param pulumi.Input[_builtins.str] updated_at: Last-update timestamp.

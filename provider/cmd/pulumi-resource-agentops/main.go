@@ -19,7 +19,7 @@ import (
 
 	_ "embed"
 
-	agentops "github.com/komodorio/pulumi-agentops/provider"
+	agentops "github.com/phillipedwards/pulumi-agentops/provider"
 
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf/tfbridge"
 )

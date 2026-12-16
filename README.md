@@ -30,7 +30,7 @@ pip install pulumi_agentops
 ### Go
 
 ```bash
-go get github.com/komodorio/pulumi-agentops/sdk/go/...
+go get github.com/phillipedwards/pulumi-agentops/sdk/go/...
 ```
 
 ### .NET

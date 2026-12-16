@@ -11,7 +11,7 @@ import * as utilities from "./utilities";
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
- * import * as agentops from "@pulumi/agentops";
+ * import * as agentops from "@phillipedwards/pulumi-agentops";
  *
  * // Grant an agent access to a knowledge base.
  * const runbooksToAgent = new agentops.KnowledgeBaseAgent("runbooks_to_agent", {

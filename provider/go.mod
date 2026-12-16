@@ -1,4 +1,4 @@
-module github.com/komodorio/pulumi-agentops/provider
+module github.com/phillipedwards/pulumi-agentops/provider
 
 go 1.26.6
 
