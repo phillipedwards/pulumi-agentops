@@ -1,4 +1,4 @@
-import * as agentops from "@pulumi/agentops";
+import * as agentops from "@phillipedwards/pulumi-agentops";
 
 // A policy grants capabilities; a role bundles policies so they can be granted
 // to holders. Both are cheap to create and destroy, which makes them a good
