@@ -13,7 +13,7 @@ import * as utilities from "./utilities";
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
- * import * as agentops from "@pulumi/agentops";
+ * import * as agentops from "@phillipedwards/pulumi-agentops";
  *
  * // Reviewer agents (including built-ins) available to the account.
  * const all = agentops.getReviewers({});

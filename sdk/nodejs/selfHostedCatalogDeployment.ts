@@ -21,7 +21,7 @@ import * as utilities from "./utilities";
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
- * import * as agentops from "@pulumi/agentops";
+ * import * as agentops from "@phillipedwards/pulumi-agentops";
  * import * as kubernetes from "@pulumi/kubernetes";
  *
  * // Deploy a curated worker from the catalog into your own cluster. The control

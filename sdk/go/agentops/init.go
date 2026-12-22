@@ -7,7 +7,7 @@ import (
 	"fmt"
 
 	"github.com/blang/semver"
-	"github.com/komodorio/pulumi-agentops/sdk/go/agentops/internal"
+	"github.com/phillipedwards/pulumi-agentops/sdk/go/agentops/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 

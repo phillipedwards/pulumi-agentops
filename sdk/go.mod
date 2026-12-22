@@ -1,4 +1,4 @@
-module github.com/komodorio/pulumi-agentops/sdk
+module github.com/phillipedwards/pulumi-agentops/sdk
 
 go 1.26.6
 

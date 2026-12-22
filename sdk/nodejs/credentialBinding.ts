@@ -11,7 +11,7 @@ import * as utilities from "./utilities";
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
- * import * as agentops from "@pulumi/agentops";
+ * import * as agentops from "@phillipedwards/pulumi-agentops";
  *
  * // Bind a credential to an agent so the agent can use it.
  * const openaiToAgent = new agentops.CredentialBinding("openai_to_agent", {

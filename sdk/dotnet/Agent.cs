@@ -118,6 +118,7 @@ namespace Pulumi.Agentops
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "https://github.com/phillipedwards/pulumi-agentops/releases/download/v${VERSION}/",
                 AdditionalSecretOutputs =
                 {
                     "installValues",

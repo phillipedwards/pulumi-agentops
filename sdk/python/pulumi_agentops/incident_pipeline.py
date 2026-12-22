@@ -409,12 +409,12 @@ class IncidentPipeline(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alert_source: pulumi.Input[Optional[Union['IncidentPipelineAlertSourceArgs', 'IncidentPipelineAlertSourceArgsDict']]] = None,
-                 delivery_config: pulumi.Input[Optional[Union['IncidentPipelineDeliveryConfigArgs', 'IncidentPipelineDeliveryConfigArgsDict']]] = None,
+                 alert_source: pulumi.Input[Optional[Union['IncidentPipelineAlertSourceArgs', 'IncidentPipelineAlertSourceArgsDict', 'outputs.IncidentPipelineAlertSource']]] = None,
+                 delivery_config: pulumi.Input[Optional[Union['IncidentPipelineDeliveryConfigArgs', 'IncidentPipelineDeliveryConfigArgsDict', 'outputs.IncidentPipelineDeliveryConfig']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 orchestrator_binding: pulumi.Input[Optional[Union['IncidentPipelineOrchestratorBindingArgs', 'IncidentPipelineOrchestratorBindingArgsDict']]] = None,
-                 routing_rule: pulumi.Input[Optional[Union['IncidentPipelineRoutingRuleArgs', 'IncidentPipelineRoutingRuleArgsDict']]] = None,
-                 specialist_bindings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentPipelineSpecialistBindingArgs', 'IncidentPipelineSpecialistBindingArgsDict']]]]] = None,
+                 orchestrator_binding: pulumi.Input[Optional[Union['IncidentPipelineOrchestratorBindingArgs', 'IncidentPipelineOrchestratorBindingArgsDict', 'outputs.IncidentPipelineOrchestratorBinding']]] = None,
+                 routing_rule: pulumi.Input[Optional[Union['IncidentPipelineRoutingRuleArgs', 'IncidentPipelineRoutingRuleArgsDict', 'outputs.IncidentPipelineRoutingRule']]] = None,
+                 specialist_bindings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentPipelineSpecialistBindingArgs', 'IncidentPipelineSpecialistBindingArgsDict', 'outputs.IncidentPipelineSpecialistBinding']]]]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  trigger_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -505,12 +505,12 @@ class IncidentPipeline(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['IncidentPipelineAlertSourceArgs', 'IncidentPipelineAlertSourceArgsDict']] alert_source: Where inbound alerts originate. Changing it forces a new pipeline.
-        :param pulumi.Input[Union['IncidentPipelineDeliveryConfigArgs', 'IncidentPipelineDeliveryConfigArgsDict']] delivery_config: Where incident summaries are delivered. Changing it forces a new pipeline.
+        :param pulumi.Input[Union['IncidentPipelineAlertSourceArgs', 'IncidentPipelineAlertSourceArgsDict', 'outputs.IncidentPipelineAlertSource']] alert_source: Where inbound alerts originate. Changing it forces a new pipeline.
+        :param pulumi.Input[Union['IncidentPipelineDeliveryConfigArgs', 'IncidentPipelineDeliveryConfigArgsDict', 'outputs.IncidentPipelineDeliveryConfig']] delivery_config: Where incident summaries are delivered. Changing it forces a new pipeline.
         :param pulumi.Input[_builtins.str] name: Human-readable pipeline name. Server-assigned when omitted. Changing it forces a new pipeline.
-        :param pulumi.Input[Union['IncidentPipelineOrchestratorBindingArgs', 'IncidentPipelineOrchestratorBindingArgsDict']] orchestrator_binding: The orchestrator agent that triages routed incidents. Server-provisioned when omitted. Changing it forces a new pipeline.
-        :param pulumi.Input[Union['IncidentPipelineRoutingRuleArgs', 'IncidentPipelineRoutingRuleArgsDict']] routing_rule: Which incidents this pipeline handles. Defaults to routing everything. Changing it forces a new pipeline.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentPipelineSpecialistBindingArgs', 'IncidentPipelineSpecialistBindingArgsDict']]]] specialist_bindings: Specialist agents the orchestrator can delegate to. Changing them forces a new pipeline.
+        :param pulumi.Input[Union['IncidentPipelineOrchestratorBindingArgs', 'IncidentPipelineOrchestratorBindingArgsDict', 'outputs.IncidentPipelineOrchestratorBinding']] orchestrator_binding: The orchestrator agent that triages routed incidents. Server-provisioned when omitted. Changing it forces a new pipeline.
+        :param pulumi.Input[Union['IncidentPipelineRoutingRuleArgs', 'IncidentPipelineRoutingRuleArgsDict', 'outputs.IncidentPipelineRoutingRule']] routing_rule: Which incidents this pipeline handles. Defaults to routing everything. Changing it forces a new pipeline.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentPipelineSpecialistBindingArgs', 'IncidentPipelineSpecialistBindingArgsDict', 'outputs.IncidentPipelineSpecialistBinding']]]] specialist_bindings: Specialist agents the orchestrator can delegate to. Changing them forces a new pipeline.
         :param pulumi.Input[_builtins.str] status: Lifecycle status. Newly created pipelines start as `draft`; set to `active` or `paused` to publish or suspend the pipeline. One of `draft`, `active`, `paused`.
         :param pulumi.Input[_builtins.str] trigger_id: ID of the webhook trigger backing this pipeline. Changing it forces a new pipeline.
         """
@@ -620,12 +620,12 @@ class IncidentPipeline(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alert_source: pulumi.Input[Optional[Union['IncidentPipelineAlertSourceArgs', 'IncidentPipelineAlertSourceArgsDict']]] = None,
-                 delivery_config: pulumi.Input[Optional[Union['IncidentPipelineDeliveryConfigArgs', 'IncidentPipelineDeliveryConfigArgsDict']]] = None,
+                 alert_source: pulumi.Input[Optional[Union['IncidentPipelineAlertSourceArgs', 'IncidentPipelineAlertSourceArgsDict', 'outputs.IncidentPipelineAlertSource']]] = None,
+                 delivery_config: pulumi.Input[Optional[Union['IncidentPipelineDeliveryConfigArgs', 'IncidentPipelineDeliveryConfigArgsDict', 'outputs.IncidentPipelineDeliveryConfig']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 orchestrator_binding: pulumi.Input[Optional[Union['IncidentPipelineOrchestratorBindingArgs', 'IncidentPipelineOrchestratorBindingArgsDict']]] = None,
-                 routing_rule: pulumi.Input[Optional[Union['IncidentPipelineRoutingRuleArgs', 'IncidentPipelineRoutingRuleArgsDict']]] = None,
-                 specialist_bindings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentPipelineSpecialistBindingArgs', 'IncidentPipelineSpecialistBindingArgsDict']]]]] = None,
+                 orchestrator_binding: pulumi.Input[Optional[Union['IncidentPipelineOrchestratorBindingArgs', 'IncidentPipelineOrchestratorBindingArgsDict', 'outputs.IncidentPipelineOrchestratorBinding']]] = None,
+                 routing_rule: pulumi.Input[Optional[Union['IncidentPipelineRoutingRuleArgs', 'IncidentPipelineRoutingRuleArgsDict', 'outputs.IncidentPipelineRoutingRule']]] = None,
+                 specialist_bindings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentPipelineSpecialistBindingArgs', 'IncidentPipelineSpecialistBindingArgsDict', 'outputs.IncidentPipelineSpecialistBinding']]]]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  trigger_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -666,16 +666,16 @@ class IncidentPipeline(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            alert_source: pulumi.Input[Optional[Union['IncidentPipelineAlertSourceArgs', 'IncidentPipelineAlertSourceArgsDict']]] = None,
+            alert_source: pulumi.Input[Optional[Union['IncidentPipelineAlertSourceArgs', 'IncidentPipelineAlertSourceArgsDict', 'outputs.IncidentPipelineAlertSource']]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
-            delivery_config: pulumi.Input[Optional[Union['IncidentPipelineDeliveryConfigArgs', 'IncidentPipelineDeliveryConfigArgsDict']]] = None,
+            delivery_config: pulumi.Input[Optional[Union['IncidentPipelineDeliveryConfigArgs', 'IncidentPipelineDeliveryConfigArgsDict', 'outputs.IncidentPipelineDeliveryConfig']]] = None,
             last_incident_at: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             orchestrator_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
-            orchestrator_binding: pulumi.Input[Optional[Union['IncidentPipelineOrchestratorBindingArgs', 'IncidentPipelineOrchestratorBindingArgsDict']]] = None,
-            routing_rule: pulumi.Input[Optional[Union['IncidentPipelineRoutingRuleArgs', 'IncidentPipelineRoutingRuleArgsDict']]] = None,
+            orchestrator_binding: pulumi.Input[Optional[Union['IncidentPipelineOrchestratorBindingArgs', 'IncidentPipelineOrchestratorBindingArgsDict', 'outputs.IncidentPipelineOrchestratorBinding']]] = None,
+            routing_rule: pulumi.Input[Optional[Union['IncidentPipelineRoutingRuleArgs', 'IncidentPipelineRoutingRuleArgsDict', 'outputs.IncidentPipelineRoutingRule']]] = None,
             source_provider: pulumi.Input[Optional[_builtins.str]] = None,
-            specialist_bindings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentPipelineSpecialistBindingArgs', 'IncidentPipelineSpecialistBindingArgsDict']]]]] = None,
+            specialist_bindings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentPipelineSpecialistBindingArgs', 'IncidentPipelineSpecialistBindingArgsDict', 'outputs.IncidentPipelineSpecialistBinding']]]]] = None,
             specialist_count: pulumi.Input[Optional[_builtins.int]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             trigger_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -688,16 +688,16 @@ class IncidentPipeline(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['IncidentPipelineAlertSourceArgs', 'IncidentPipelineAlertSourceArgsDict']] alert_source: Where inbound alerts originate. Changing it forces a new pipeline.
+        :param pulumi.Input[Union['IncidentPipelineAlertSourceArgs', 'IncidentPipelineAlertSourceArgsDict', 'outputs.IncidentPipelineAlertSource']] alert_source: Where inbound alerts originate. Changing it forces a new pipeline.
         :param pulumi.Input[_builtins.str] created_at: Creation timestamp.
-        :param pulumi.Input[Union['IncidentPipelineDeliveryConfigArgs', 'IncidentPipelineDeliveryConfigArgsDict']] delivery_config: Where incident summaries are delivered. Changing it forces a new pipeline.
+        :param pulumi.Input[Union['IncidentPipelineDeliveryConfigArgs', 'IncidentPipelineDeliveryConfigArgsDict', 'outputs.IncidentPipelineDeliveryConfig']] delivery_config: Where incident summaries are delivered. Changing it forces a new pipeline.
         :param pulumi.Input[_builtins.str] last_incident_at: Timestamp of the most recent incident routed by this pipeline.
         :param pulumi.Input[_builtins.str] name: Human-readable pipeline name. Server-assigned when omitted. Changing it forces a new pipeline.
         :param pulumi.Input[_builtins.str] orchestrator_agent_id: Resolved orchestrator agent ID.
-        :param pulumi.Input[Union['IncidentPipelineOrchestratorBindingArgs', 'IncidentPipelineOrchestratorBindingArgsDict']] orchestrator_binding: The orchestrator agent that triages routed incidents. Server-provisioned when omitted. Changing it forces a new pipeline.
-        :param pulumi.Input[Union['IncidentPipelineRoutingRuleArgs', 'IncidentPipelineRoutingRuleArgsDict']] routing_rule: Which incidents this pipeline handles. Defaults to routing everything. Changing it forces a new pipeline.
+        :param pulumi.Input[Union['IncidentPipelineOrchestratorBindingArgs', 'IncidentPipelineOrchestratorBindingArgsDict', 'outputs.IncidentPipelineOrchestratorBinding']] orchestrator_binding: The orchestrator agent that triages routed incidents. Server-provisioned when omitted. Changing it forces a new pipeline.
+        :param pulumi.Input[Union['IncidentPipelineRoutingRuleArgs', 'IncidentPipelineRoutingRuleArgsDict', 'outputs.IncidentPipelineRoutingRule']] routing_rule: Which incidents this pipeline handles. Defaults to routing everything. Changing it forces a new pipeline.
         :param pulumi.Input[_builtins.str] source_provider: Resolved alert provider for the pipeline.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentPipelineSpecialistBindingArgs', 'IncidentPipelineSpecialistBindingArgsDict']]]] specialist_bindings: Specialist agents the orchestrator can delegate to. Changing them forces a new pipeline.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentPipelineSpecialistBindingArgs', 'IncidentPipelineSpecialistBindingArgsDict', 'outputs.IncidentPipelineSpecialistBinding']]]] specialist_bindings: Specialist agents the orchestrator can delegate to. Changing them forces a new pipeline.
         :param pulumi.Input[_builtins.int] specialist_count: Number of specialist agents bound to the pipeline.
         :param pulumi.Input[_builtins.str] status: Lifecycle status. Newly created pipelines start as `draft`; set to `active` or `paused` to publish or suspend the pipeline. One of `draft`, `active`, `paused`.
         :param pulumi.Input[_builtins.str] trigger_id: ID of the webhook trigger backing this pipeline. Changing it forces a new pipeline.

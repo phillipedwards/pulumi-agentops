@@ -8,7 +8,7 @@
 # `sdk-hooks.mk.example` in pulumi/ci-mgmt for the contract and a worked example.
 
 PACK := agentops
-ORG := komodorio
+ORG := phillipedwards
 PROJECT := github.com/$(ORG)/pulumi-$(PACK)
 PROVIDER_PATH := provider
 VERSION_PATH := $(PROVIDER_PATH)/pkg/version.Version

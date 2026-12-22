@@ -696,18 +696,18 @@ class HostedAgent(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  agent_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 agents: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentAgentArgs', 'HostedAgentAgentArgsDict']]]]] = None,
+                 agents: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentAgentArgs', 'HostedAgentAgentArgsDict', 'outputs.HostedAgentAgent']]]]] = None,
                  capabilities: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.bool]]]] = None,
                  commit_message: pulumi.Input[Optional[_builtins.str]] = None,
                  credential_ref: pulumi.Input[Optional[_builtins.str]] = None,
                  customer: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 image: pulumi.Input[Optional[Union['HostedAgentImageArgs', 'HostedAgentImageArgsDict']]] = None,
+                 image: pulumi.Input[Optional[Union['HostedAgentImageArgs', 'HostedAgentImageArgsDict', 'outputs.HostedAgentImage']]] = None,
                  instructions: pulumi.Input[Optional[_builtins.str]] = None,
                  mcp_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 mcp_servers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentMcpServerArgs', 'HostedAgentMcpServerArgsDict']]]]] = None,
+                 mcp_servers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentMcpServerArgs', 'HostedAgentMcpServerArgsDict', 'outputs.HostedAgentMcpServer']]]]] = None,
                  model: pulumi.Input[Optional[_builtins.str]] = None,
-                 skills: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentSkillArgs', 'HostedAgentSkillArgsDict']]]]] = None,
+                 skills: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentSkillArgs', 'HostedAgentSkillArgsDict', 'outputs.HostedAgentSkill']]]]] = None,
                  wait_for_online: pulumi.Input[Optional[_builtins.bool]] = None,
                  wait_timeout: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -729,18 +729,18 @@ class HostedAgent(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] agent_id: Stable agent identifier within the customer. Changing this forces a new hosted agent.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['HostedAgentAgentArgs', 'HostedAgentAgentArgsDict']]]] agents: Subagents bundled into the agent. Write-only.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['HostedAgentAgentArgs', 'HostedAgentAgentArgsDict', 'outputs.HostedAgentAgent']]]] agents: Subagents bundled into the agent. Write-only.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.bool]]] capabilities: Capability toggles for the agent. Write-only.
         :param pulumi.Input[_builtins.str] commit_message: Commit message recorded when the agent's generated repo is updated. Write-only.
         :param pulumi.Input[_builtins.str] credential_ref: Reference to the credential the agent runs with. Write-only.
         :param pulumi.Input[_builtins.str] customer: Customer/tenant the agent is hosted for. Optional: the server derives it from your account when omitted. Changing this forces a new hosted agent.
         :param pulumi.Input[_builtins.str] display_name: Human-readable name. Write-only.
-        :param pulumi.Input[Union['HostedAgentImageArgs', 'HostedAgentImageArgsDict']] image: Container image overrides for the agent runtime. Write-only.
+        :param pulumi.Input[Union['HostedAgentImageArgs', 'HostedAgentImageArgsDict', 'outputs.HostedAgentImage']] image: Container image overrides for the agent runtime. Write-only.
         :param pulumi.Input[_builtins.str] instructions: System instructions for the agent. Write-only.
         :param pulumi.Input[_builtins.str] mcp_group_id: ID of an MCP gateway group to attach. Write-only.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['HostedAgentMcpServerArgs', 'HostedAgentMcpServerArgsDict']]]] mcp_servers: Named MCP servers the agent can reach. Write-only.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['HostedAgentMcpServerArgs', 'HostedAgentMcpServerArgsDict', 'outputs.HostedAgentMcpServer']]]] mcp_servers: Named MCP servers the agent can reach. Write-only.
         :param pulumi.Input[_builtins.str] model: Model the agent uses. Write-only.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['HostedAgentSkillArgs', 'HostedAgentSkillArgsDict']]]] skills: Skills bundled into the agent. Write-only.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['HostedAgentSkillArgs', 'HostedAgentSkillArgsDict', 'outputs.HostedAgentSkill']]]] skills: Skills bundled into the agent. Write-only.
         :param pulumi.Input[_builtins.bool] wait_for_online: Whether create/update should block until the hosted agent reports `online` (its first heartbeat). Defaults to `true`. Set to `false` to return as soon as the deployment is accepted — useful for agents that are intentionally left in `draft`/scaled to zero and will never heartbeat. While the agent is not yet online, a failed cluster-side provision ends the wait as soon as it is observed, reporting the control plane's own reason rather than running out the timeout. Updating an agent that is already online returns as soon as it reports `online`, which the revision already running does, so the new revision's rollout is not waited on.
         :param pulumi.Input[_builtins.str] wait_timeout: Maximum time to wait for the agent to become `online`, as a Go duration (e.g. `10m`, `90s`). Defaults to `10m`. Only used when `wait_for_online` is `true`.
         """
@@ -781,18 +781,18 @@ class HostedAgent(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  agent_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 agents: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentAgentArgs', 'HostedAgentAgentArgsDict']]]]] = None,
+                 agents: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentAgentArgs', 'HostedAgentAgentArgsDict', 'outputs.HostedAgentAgent']]]]] = None,
                  capabilities: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.bool]]]] = None,
                  commit_message: pulumi.Input[Optional[_builtins.str]] = None,
                  credential_ref: pulumi.Input[Optional[_builtins.str]] = None,
                  customer: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 image: pulumi.Input[Optional[Union['HostedAgentImageArgs', 'HostedAgentImageArgsDict']]] = None,
+                 image: pulumi.Input[Optional[Union['HostedAgentImageArgs', 'HostedAgentImageArgsDict', 'outputs.HostedAgentImage']]] = None,
                  instructions: pulumi.Input[Optional[_builtins.str]] = None,
                  mcp_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 mcp_servers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentMcpServerArgs', 'HostedAgentMcpServerArgsDict']]]]] = None,
+                 mcp_servers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentMcpServerArgs', 'HostedAgentMcpServerArgsDict', 'outputs.HostedAgentMcpServer']]]]] = None,
                  model: pulumi.Input[Optional[_builtins.str]] = None,
-                 skills: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentSkillArgs', 'HostedAgentSkillArgsDict']]]]] = None,
+                 skills: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentSkillArgs', 'HostedAgentSkillArgsDict', 'outputs.HostedAgentSkill']]]]] = None,
                  wait_for_online: pulumi.Input[Optional[_builtins.bool]] = None,
                  wait_timeout: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -847,7 +847,7 @@ class HostedAgent(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             agent_id: pulumi.Input[Optional[_builtins.str]] = None,
-            agents: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentAgentArgs', 'HostedAgentAgentArgsDict']]]]] = None,
+            agents: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentAgentArgs', 'HostedAgentAgentArgsDict', 'outputs.HostedAgentAgent']]]]] = None,
             capabilities: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.bool]]]] = None,
             commit_message: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -855,18 +855,18 @@ class HostedAgent(pulumi.CustomResource):
             customer: pulumi.Input[Optional[_builtins.str]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             identity: pulumi.Input[Optional[_builtins.str]] = None,
-            image: pulumi.Input[Optional[Union['HostedAgentImageArgs', 'HostedAgentImageArgsDict']]] = None,
+            image: pulumi.Input[Optional[Union['HostedAgentImageArgs', 'HostedAgentImageArgsDict', 'outputs.HostedAgentImage']]] = None,
             instructions: pulumi.Input[Optional[_builtins.str]] = None,
             last_commit_sha: pulumi.Input[Optional[_builtins.str]] = None,
             mcp_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-            mcp_servers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentMcpServerArgs', 'HostedAgentMcpServerArgsDict']]]]] = None,
+            mcp_servers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentMcpServerArgs', 'HostedAgentMcpServerArgsDict', 'outputs.HostedAgentMcpServer']]]]] = None,
             model: pulumi.Input[Optional[_builtins.str]] = None,
             repo_branch: pulumi.Input[Optional[_builtins.str]] = None,
             repo_name: pulumi.Input[Optional[_builtins.str]] = None,
             repo_owner: pulumi.Input[Optional[_builtins.str]] = None,
             repo_path: pulumi.Input[Optional[_builtins.str]] = None,
             runtime_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
-            skills: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentSkillArgs', 'HostedAgentSkillArgsDict']]]]] = None,
+            skills: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostedAgentSkillArgs', 'HostedAgentSkillArgsDict', 'outputs.HostedAgentSkill']]]]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             values: pulumi.Input[Optional[_builtins.str]] = None,
@@ -880,7 +880,7 @@ class HostedAgent(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] agent_id: Stable agent identifier within the customer. Changing this forces a new hosted agent.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['HostedAgentAgentArgs', 'HostedAgentAgentArgsDict']]]] agents: Subagents bundled into the agent. Write-only.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['HostedAgentAgentArgs', 'HostedAgentAgentArgsDict', 'outputs.HostedAgentAgent']]]] agents: Subagents bundled into the agent. Write-only.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.bool]]] capabilities: Capability toggles for the agent. Write-only.
         :param pulumi.Input[_builtins.str] commit_message: Commit message recorded when the agent's generated repo is updated. Write-only.
         :param pulumi.Input[_builtins.str] created_at: Creation timestamp.
@@ -888,18 +888,18 @@ class HostedAgent(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] customer: Customer/tenant the agent is hosted for. Optional: the server derives it from your account when omitted. Changing this forces a new hosted agent.
         :param pulumi.Input[_builtins.str] display_name: Human-readable name. Write-only.
         :param pulumi.Input[_builtins.str] identity: Resolved runtime identity of the hosted agent.
-        :param pulumi.Input[Union['HostedAgentImageArgs', 'HostedAgentImageArgsDict']] image: Container image overrides for the agent runtime. Write-only.
+        :param pulumi.Input[Union['HostedAgentImageArgs', 'HostedAgentImageArgsDict', 'outputs.HostedAgentImage']] image: Container image overrides for the agent runtime. Write-only.
         :param pulumi.Input[_builtins.str] instructions: System instructions for the agent. Write-only.
         :param pulumi.Input[_builtins.str] last_commit_sha: SHA of the most recent commit to the generated repository.
         :param pulumi.Input[_builtins.str] mcp_group_id: ID of an MCP gateway group to attach. Write-only.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['HostedAgentMcpServerArgs', 'HostedAgentMcpServerArgsDict']]]] mcp_servers: Named MCP servers the agent can reach. Write-only.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['HostedAgentMcpServerArgs', 'HostedAgentMcpServerArgsDict', 'outputs.HostedAgentMcpServer']]]] mcp_servers: Named MCP servers the agent can reach. Write-only.
         :param pulumi.Input[_builtins.str] model: Model the agent uses. Write-only.
         :param pulumi.Input[_builtins.str] repo_branch: Branch of the generated agent repository.
         :param pulumi.Input[_builtins.str] repo_name: Name of the generated agent repository.
         :param pulumi.Input[_builtins.str] repo_owner: Owner of the generated agent repository.
         :param pulumi.Input[_builtins.str] repo_path: Path within the generated agent repository.
         :param pulumi.Input[_builtins.str] runtime_agent_id: Runtime agent ID the deployment registers as.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['HostedAgentSkillArgs', 'HostedAgentSkillArgsDict']]]] skills: Skills bundled into the agent. Write-only.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['HostedAgentSkillArgs', 'HostedAgentSkillArgsDict', 'outputs.HostedAgentSkill']]]] skills: Skills bundled into the agent. Write-only.
         :param pulumi.Input[_builtins.str] status: Deployment status (`online`, `offline`, `draft`, `deploying`, `deploy_failed`).
         :param pulumi.Input[_builtins.str] updated_at: Last-update timestamp.
         :param pulumi.Input[_builtins.str] values: Resolved deployment values, as a JSON object.
