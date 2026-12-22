@@ -6,38 +6,19 @@ wrapper around the upstream Terraform provider
 [`komodorio/terraform-provider-agentops`](https://github.com/komodorio/terraform-provider-agentops),
 which is built on the Terraform Plugin Framework.
 
-## Status
-
-This provider is **not published yet** — it is built and consumed locally. See
-[Local development](#local-development) below.
-
 ## Installing
 
-Once published, this package will be available for several languages/platforms:
-
-### Node.js (JavaScript/TypeScript)
+The Node.js (JavaScript/TypeScript) SDK is published to npm:
 
 ```bash
-npm install @pulumi/agentops     # or: yarn add @pulumi/agentops
+npm install @phillipedwards/pulumi-agentops     # or: yarn add @phillipedwards/pulumi-agentops
 ```
 
-### Python
+Pulumi downloads the provider plugin from this repository's
+[GitHub releases](https://github.com/phillipedwards/pulumi-agentops/releases) automatically.
 
-```bash
-pip install pulumi_agentops
-```
-
-### Go
-
-```bash
-go get github.com/phillipedwards/pulumi-agentops/sdk/go/...
-```
-
-### .NET
-
-```bash
-dotnet add package Pulumi.Agentops
-```
+The Python, Go, and .NET SDKs are not published to a package registry. See
+[Local development](#local-development) to build them from source.
 
 ## Configuration
 
@@ -52,7 +33,7 @@ The following configuration points are available for the `agentops` provider:
 ## Example
 
 ```typescript
-import * as agentops from "@pulumi/agentops";
+import * as agentops from "@phillipedwards/pulumi-agentops";
 
 const policy = new agentops.Policy("deploy", {
     name: "deploy-policy",
