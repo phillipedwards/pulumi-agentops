@@ -413,3 +413,18 @@ export interface ReviewWorkflowRepoStatus {
     webhookStatus: string;
 }
 
+export interface SkillResource {
+    /**
+     * The file's text.
+     */
+    content: string;
+    /**
+     * Set for a script the skill tells the agent to run: the worker restores the executable bit when it writes the folder.
+     */
+    executable: boolean;
+    /**
+     * Path relative to the skill folder, e.g. `references/rollback.md` or `scripts/deploy.sh`. Must not be absolute, contain `..`, or be `SKILL.md`.
+     */
+    path: string;
+}
+

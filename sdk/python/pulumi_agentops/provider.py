@@ -25,7 +25,7 @@ class ProviderArgs:
         The set of arguments for constructing a Provider resource.
 
         :param pulumi.Input[_builtins.str] api_key: AgentOps API key used as a Bearer token. May also be set via the `AGENTOPS_API_KEY` environment variable.
-        :param pulumi.Input[_builtins.str] endpoint: AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted.
+        :param pulumi.Input[_builtins.str] endpoint: AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane.
         """
         if api_key is None:
             api_key = _utilities.get_env('AGENTOPS_API_KEY')
@@ -52,7 +52,7 @@ class ProviderArgs:
     @pulumi.getter
     def endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted.
+        AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane.
         """
         return pulumi.get(self, "endpoint")
 
@@ -80,7 +80,7 @@ class Provider(pulumi.ProviderResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] api_key: AgentOps API key used as a Bearer token. May also be set via the `AGENTOPS_API_KEY` environment variable.
-        :param pulumi.Input[_builtins.str] endpoint: AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted.
+        :param pulumi.Input[_builtins.str] endpoint: AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane.
         """
         ...
     @overload
@@ -147,7 +147,7 @@ class Provider(pulumi.ProviderResource):
     @pulumi.getter
     def endpoint(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted.
+        AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane.
         """
         return pulumi.get(self, "endpoint")
 

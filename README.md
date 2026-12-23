@@ -27,8 +27,7 @@ The following configuration points are available for the `agentops` provider:
 - `agentops:apiKey` (environment: `AGENTOPS_API_KEY`) - AgentOps API key, sent as a Bearer
   token. Required. Marked secret.
 - `agentops:endpoint` (environment: `AGENTOPS_ENDPOINT`) - AgentOps control-plane base URL.
-  Defaults to `https://agentops.komodor.com`. Use `https://staging.agentops.komodor.com` for
-  staging, or your own URL when self-hosting.
+  Defaults to `https://kaop.komodor.com`. Set it to your own URL when self-hosting.
 
 ## Example
 

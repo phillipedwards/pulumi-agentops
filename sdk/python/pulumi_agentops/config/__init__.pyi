@@ -21,6 +21,6 @@ AgentOps API key used as a Bearer token. May also be set via the `AGENTOPS_API_K
 
 endpoint: Optional[str]
 """
-AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted.
+AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane.
 """
 

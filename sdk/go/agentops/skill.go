@@ -13,52 +13,6 @@ import (
 
 // An authored skill in the Skills Registry: a versioned Markdown document an agent can be attached to. Requires the account-level `skillsRegistry` feature; mutations return 404 while it is disabled.
 //
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/phillipedwards/pulumi-agentops/sdk/go/agentops"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			// An authored skill: a versioned Markdown document agents can be attached to.
-//			// Setting `content` on create publishes version 1; editing it and re-applying
-//			// publishes a new version and bumps the computed `content_version`.
-//			_, err := agentops.NewSkill(ctx, "deploy_runbook", &agentops.SkillArgs{
-//				Name:        pulumi.String("deploy-runbook"),
-//				Description: pulumi.String("How to safely roll out a service"),
-//				Content: pulumi.String(`# Deploy runbook
-//
-// Roll out changes in stages, verifying health before widening the blast radius.
-//
-// 1. Deploy to the canary and watch error rate for 10 minutes.
-// 2. If healthy, roll out to 25%, 50%, then 100%.
-// 3. On any regression, roll back to the previous version.
-// `),
-//
-//				Tags: pulumi.StringArray{
-//					pulumi.String("ops"),
-//					pulumi.String("deploy"),
-//				},
-//				Labels: pulumi.StringMap{
-//					"team": pulumi.String("platform"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
 // ## Import
 //
 // The `pulumi import` command can be used, for example:
@@ -83,6 +37,8 @@ type Skill struct {
 	Labels pulumi.StringMapOutput `pulumi:"labels"`
 	// Human-readable skill name. Must be unique within the account.
 	Name pulumi.StringOutput `pulumi:"name"`
+	// The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
+	Resources SkillResourceArrayOutput `pulumi:"resources"`
 	// Free-form tags for organising skills.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// Last-update timestamp.
@@ -131,6 +87,8 @@ type skillState struct {
 	Labels map[string]string `pulumi:"labels"`
 	// Human-readable skill name. Must be unique within the account.
 	Name *string `pulumi:"name"`
+	// The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
+	Resources []SkillResource `pulumi:"resources"`
 	// Free-form tags for organising skills.
 	Tags []string `pulumi:"tags"`
 	// Last-update timestamp.
@@ -150,6 +108,8 @@ type SkillState struct {
 	Labels pulumi.StringMapInput
 	// Human-readable skill name. Must be unique within the account.
 	Name pulumi.StringPtrInput
+	// The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
+	Resources SkillResourceArrayInput
 	// Free-form tags for organising skills.
 	Tags pulumi.StringArrayInput
 	// Last-update timestamp.
@@ -169,6 +129,8 @@ type skillArgs struct {
 	Labels map[string]string `pulumi:"labels"`
 	// Human-readable skill name. Must be unique within the account.
 	Name *string `pulumi:"name"`
+	// The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
+	Resources []SkillResource `pulumi:"resources"`
 	// Free-form tags for organising skills.
 	Tags []string `pulumi:"tags"`
 }
@@ -183,6 +145,8 @@ type SkillArgs struct {
 	Labels pulumi.StringMapInput
 	// Human-readable skill name. Must be unique within the account.
 	Name pulumi.StringPtrInput
+	// The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
+	Resources SkillResourceArrayInput
 	// Free-form tags for organising skills.
 	Tags pulumi.StringArrayInput
 }
@@ -302,6 +266,11 @@ func (o SkillOutput) Labels() pulumi.StringMapOutput {
 // Human-readable skill name. Must be unique within the account.
 func (o SkillOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Skill) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
+func (o SkillOutput) Resources() SkillResourceArrayOutput {
+	return o.ApplyT(func(v *Skill) SkillResourceArrayOutput { return v.Resources }).(SkillResourceArrayOutput)
 }
 
 // Free-form tags for organising skills.

@@ -30,7 +30,7 @@ export class Provider extends pulumi.ProviderResource {
      */
     declare public readonly apiKey: pulumi.Output<string | undefined>;
     /**
-     * AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted.
+     * AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane.
      */
     declare public readonly endpoint: pulumi.Output<string | undefined>;
 
@@ -73,7 +73,7 @@ export interface ProviderArgs {
      */
     apiKey?: pulumi.Input<string | undefined>;
     /**
-     * AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted.
+     * AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane.
      */
     endpoint?: pulumi.Input<string | undefined>;
 }

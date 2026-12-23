@@ -43,6 +43,8 @@ __all__ = [
     'ReviewWorkflowRepoArgsDict',
     'ReviewWorkflowRepoStatusArgs',
     'ReviewWorkflowRepoStatusArgsDict',
+    'SkillResourceArgs',
+    'SkillResourceArgsDict',
 ]
 
 class HostedAgentAgentArgsDict(TypedDict):
@@ -1012,5 +1014,73 @@ class ReviewWorkflowRepoStatusArgs:
     @webhook_status.setter
     def webhook_status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "webhook_status", value)
+
+
+class SkillResourceArgsDict(TypedDict):
+    path: pulumi.Input[_builtins.str]
+    """
+    Path relative to the skill folder, e.g. `references/rollback.md` or `scripts/deploy.sh`. Must not be absolute, contain `..`, or be `SKILL.md`.
+    """
+    content: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The file's text.
+    """
+    executable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Set for a script the skill tells the agent to run: the worker restores the executable bit when it writes the folder.
+    """
+
+@pulumi.input_type
+class SkillResourceArgs:
+    def __init__(__self__, *,
+                 path: pulumi.Input[_builtins.str],
+                 content: pulumi.Input[Optional[_builtins.str]] = None,
+                 executable: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] path: Path relative to the skill folder, e.g. `references/rollback.md` or `scripts/deploy.sh`. Must not be absolute, contain `..`, or be `SKILL.md`.
+        :param pulumi.Input[_builtins.str] content: The file's text.
+        :param pulumi.Input[_builtins.bool] executable: Set for a script the skill tells the agent to run: the worker restores the executable bit when it writes the folder.
+        """
+        pulumi.set(__self__, "path", path)
+        if content is not None:
+            pulumi.set(__self__, "content", content)
+        if executable is not None:
+            pulumi.set(__self__, "executable", executable)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[_builtins.str]:
+        """
+        Path relative to the skill folder, e.g. `references/rollback.md` or `scripts/deploy.sh`. Must not be absolute, contain `..`, or be `SKILL.md`.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "path", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def content(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The file's text.
+        """
+        return pulumi.get(self, "content")
+
+    @content.setter
+    def content(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "content", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def executable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Set for a script the skill tells the agent to run: the worker restores the executable bit when it writes the folder.
+        """
+        return pulumi.get(self, "executable")
+
+    @executable.setter
+    def executable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "executable", value)
 
 

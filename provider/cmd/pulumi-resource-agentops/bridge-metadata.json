@@ -204,6 +204,9 @@
                 "current": "agentops:index/skill:Skill",
                 "majorVersion": 1,
                 "fields": {
+                    "resources": {
+                        "maxItemsOne": false
+                    },
                     "tags": {
                         "maxItemsOne": false
                     }

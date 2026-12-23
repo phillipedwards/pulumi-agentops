@@ -30,6 +30,7 @@ __all__ = [
     'ReviewWorkflowManualSetup',
     'ReviewWorkflowRepo',
     'ReviewWorkflowRepoStatus',
+    'SkillResource',
     'GetCapabilitiesCapabilityResult',
     'GetIntegrationCatalogEntryResult',
     'GetResourceTypesResourceTypeResult',
@@ -825,6 +826,48 @@ class ReviewWorkflowRepoStatus(dict):
         Webhook provisioning status.
         """
         return pulumi.get(self, "webhook_status")
+
+
+@pulumi.output_type
+class SkillResource(dict):
+    def __init__(__self__, *,
+                 path: _builtins.str,
+                 content: Optional[_builtins.str] = None,
+                 executable: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str path: Path relative to the skill folder, e.g. `references/rollback.md` or `scripts/deploy.sh`. Must not be absolute, contain `..`, or be `SKILL.md`.
+        :param _builtins.str content: The file's text.
+        :param _builtins.bool executable: Set for a script the skill tells the agent to run: the worker restores the executable bit when it writes the folder.
+        """
+        pulumi.set(__self__, "path", path)
+        if content is not None:
+            pulumi.set(__self__, "content", content)
+        if executable is not None:
+            pulumi.set(__self__, "executable", executable)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> _builtins.str:
+        """
+        Path relative to the skill folder, e.g. `references/rollback.md` or `scripts/deploy.sh`. Must not be absolute, contain `..`, or be `SKILL.md`.
+        """
+        return pulumi.get(self, "path")
+
+    @_builtins.property
+    @pulumi.getter
+    def content(self) -> Optional[_builtins.str]:
+        """
+        The file's text.
+        """
+        return pulumi.get(self, "content")
+
+    @_builtins.property
+    @pulumi.getter
+    def executable(self) -> Optional[_builtins.bool]:
+        """
+        Set for a script the skill tells the agent to run: the worker restores the executable bit when it writes the folder.
+        """
+        return pulumi.get(self, "executable")
 
 
 @pulumi.output_type

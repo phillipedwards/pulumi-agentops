@@ -2,40 +2,12 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
  * An authored skill in the Skills Registry: a versioned Markdown document an agent can be attached to. Requires the account-level `skillsRegistry` feature; mutations return 404 while it is disabled.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as agentops from "@phillipedwards/pulumi-agentops";
- *
- * // An authored skill: a versioned Markdown document agents can be attached to.
- * // Setting `content` on create publishes version 1; editing it and re-applying
- * // publishes a new version and bumps the computed `content_version`.
- * const deployRunbook = new agentops.Skill("deploy_runbook", {
- *     name: "deploy-runbook",
- *     description: "How to safely roll out a service",
- *     content: `# Deploy runbook
- *
- * Roll out changes in stages, verifying health before widening the blast radius.
- *
- * 1. Deploy to the canary and watch error rate for 10 minutes.
- * 2. If healthy, roll out to 25%, 50%, then 100%.
- * 3. On any regression, roll back to the previous version.
- * `,
- *     tags: [
- *         "ops",
- *         "deploy",
- *     ],
- *     labels: {
- *         team: "platform",
- *     },
- * });
- * ```
  *
  * ## Import
  *
@@ -100,6 +72,10 @@ export class Skill extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
+     * The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
+     */
+    declare public readonly resources: pulumi.Output<outputs.SkillResource[] | undefined>;
+    /**
      * Free-form tags for organising skills.
      */
     declare public readonly tags: pulumi.Output<string[]>;
@@ -127,6 +103,7 @@ export class Skill extends pulumi.CustomResource {
             resourceInputs["kind"] = state?.kind;
             resourceInputs["labels"] = state?.labels;
             resourceInputs["name"] = state?.name;
+            resourceInputs["resources"] = state?.resources;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["updatedAt"] = state?.updatedAt;
         } else {
@@ -135,6 +112,7 @@ export class Skill extends pulumi.CustomResource {
             resourceInputs["description"] = args?.description;
             resourceInputs["labels"] = args?.labels;
             resourceInputs["name"] = args?.name;
+            resourceInputs["resources"] = args?.resources;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["contentVersion"] = undefined /*out*/;
             resourceInputs["kind"] = undefined /*out*/;
@@ -174,6 +152,10 @@ export interface SkillState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
+     * The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
+     */
+    resources?: pulumi.Input<pulumi.Input<inputs.SkillResource>[] | undefined>;
+    /**
      * Free-form tags for organising skills.
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -203,6 +185,10 @@ export interface SkillArgs {
      * Human-readable skill name. Must be unique within the account.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
+     */
+    resources?: pulumi.Input<pulumi.Input<inputs.SkillResource>[] | undefined>;
     /**
      * Free-form tags for organising skills.
      */
