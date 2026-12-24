@@ -20,11 +20,17 @@ The Python SDK is published to PyPI:
 pip install pulumi-agentops
 ```
 
+The Go SDK is published as a Go module:
+
+```bash
+go get github.com/phillipedwards/pulumi-agentops/sdk/go/agentops
+```
+
 Pulumi downloads the provider plugin from this repository's
 [GitHub releases](https://github.com/phillipedwards/pulumi-agentops/releases) automatically.
 
-The Go and .NET SDKs are not published to a package registry. See
-[Local development](#local-development) to build them from source.
+The .NET SDK is not published to a package registry. See
+[Local development](#local-development) to build it from source.
 
 ## Configuration
 
