@@ -218,3 +218,18 @@ export interface ReviewWorkflowRepoStatus {
      */
     webhookStatus?: pulumi.Input<string | undefined>;
 }
+
+export interface SkillResource {
+    /**
+     * The file's text.
+     */
+    content?: pulumi.Input<string | undefined>;
+    /**
+     * Set for a script the skill tells the agent to run: the worker restores the executable bit when it writes the folder.
+     */
+    executable?: pulumi.Input<boolean | undefined>;
+    /**
+     * Path relative to the skill folder, e.g. `references/rollback.md` or `scripts/deploy.sh`. Must not be absolute, contain `..`, or be `SKILL.md`.
+     */
+    path: pulumi.Input<string>;
+}

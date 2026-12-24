@@ -12,45 +12,6 @@ namespace Pulumi.Agentops
     /// <summary>
     /// An authored skill in the Skills Registry: a versioned Markdown document an agent can be attached to. Requires the account-level `SkillsRegistry` feature; mutations return 404 while it is disabled.
     /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Agentops = Pulumi.Agentops;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     // An authored skill: a versioned Markdown document agents can be attached to.
-    ///     // Setting `content` on create publishes version 1; editing it and re-applying
-    ///     // publishes a new version and bumps the computed `content_version`.
-    ///     var deployRunbook = new Agentops.Skill("deploy_runbook", new()
-    ///     {
-    ///         Name = "deploy-runbook",
-    ///         Description = "How to safely roll out a service",
-    ///         Content = @"# Deploy runbook
-    /// 
-    /// Roll out changes in stages, verifying health before widening the blast radius.
-    /// 
-    /// 1. Deploy to the canary and watch error rate for 10 minutes.
-    /// 2. If healthy, roll out to 25%, 50%, then 100%.
-    /// 3. On any regression, roll back to the previous version.
-    /// ",
-    ///         Tags = new[]
-    ///         {
-    ///             "ops",
-    ///             "deploy",
-    ///         },
-    ///         Labels = 
-    ///         {
-    ///             { "team", "platform" },
-    ///         },
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
     /// ## Import
     /// 
     /// The `pulumi import` command can be used, for example:
@@ -99,6 +60,12 @@ namespace Pulumi.Agentops
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
+
+        /// <summary>
+        /// The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `Content` links to. Each `Path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `Content` as one version, so a change to either publishes a new one.
+        /// </summary>
+        [Output("resources")]
+        public Output<ImmutableArray<Outputs.SkillResource>> Resources { get; private set; } = null!;
 
         /// <summary>
         /// Free-form tags for organising skills.
@@ -189,6 +156,18 @@ namespace Pulumi.Agentops
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        [Input("resources")]
+        private InputList<Inputs.SkillResourceArgs>? _resources;
+
+        /// <summary>
+        /// The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `Content` links to. Each `Path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `Content` as one version, so a change to either publishes a new one.
+        /// </summary>
+        public InputList<Inputs.SkillResourceArgs> Resources
+        {
+            get => _resources ?? (_resources = new InputList<Inputs.SkillResourceArgs>());
+            set => _resources = value;
+        }
+
         [Input("tags")]
         private InputList<string>? _tags;
 
@@ -250,6 +229,18 @@ namespace Pulumi.Agentops
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        [Input("resources")]
+        private InputList<Inputs.SkillResourceGetArgs>? _resources;
+
+        /// <summary>
+        /// The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `Content` links to. Each `Path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `Content` as one version, so a change to either publishes a new one.
+        /// </summary>
+        public InputList<Inputs.SkillResourceGetArgs> Resources
+        {
+            get => _resources ?? (_resources = new InputList<Inputs.SkillResourceGetArgs>());
+            set => _resources = value;
+        }
 
         [Input("tags")]
         private InputList<string>? _tags;

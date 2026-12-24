@@ -3,7 +3,7 @@ module github.com/phillipedwards/pulumi-agentops/provider
 go 1.26.6
 
 require (
-	github.com/komodorio/terraform-provider-agentops v0.3.1 // indirect
+	github.com/komodorio/terraform-provider-agentops v0.3.2 // indirect
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.140.0
 	github.com/pulumi/pulumi/pkg/v3 v3.263.0 // indirect
 )
@@ -148,7 +148,7 @@ require (
 	github.com/muesli/cancelreader v0.2.2 // indirect
 	github.com/muesli/termenv v0.16.0 // indirect
 	github.com/natefinch/atomic v1.0.1 // indirect
-	github.com/oapi-codegen/runtime v1.6.0 // indirect
+	github.com/oapi-codegen/runtime v1.9.0 // indirect
 	github.com/oklog/run v1.2.0 // indirect
 	github.com/olekukonko/cat v0.0.0-20250911104152-50322a0618f6 // indirect
 	github.com/olekukonko/errors v1.1.0 // indirect

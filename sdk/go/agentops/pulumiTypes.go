@@ -1992,6 +1992,121 @@ func (o ReviewWorkflowRepoStatusArrayOutput) Index(i pulumi.IntInput) ReviewWork
 	}).(ReviewWorkflowRepoStatusOutput)
 }
 
+type SkillResource struct {
+	// The file's text.
+	Content *string `pulumi:"content"`
+	// Set for a script the skill tells the agent to run: the worker restores the executable bit when it writes the folder.
+	Executable *bool `pulumi:"executable"`
+	// Path relative to the skill folder, e.g. `references/rollback.md` or `scripts/deploy.sh`. Must not be absolute, contain `..`, or be `SKILL.md`.
+	Path string `pulumi:"path"`
+}
+
+// SkillResourceInput is an input type that accepts SkillResourceArgs and SkillResourceOutput values.
+// You can construct a concrete instance of `SkillResourceInput` via:
+//
+//	SkillResourceArgs{...}
+type SkillResourceInput interface {
+	pulumi.Input
+
+	ToSkillResourceOutput() SkillResourceOutput
+	ToSkillResourceOutputWithContext(context.Context) SkillResourceOutput
+}
+
+type SkillResourceArgs struct {
+	// The file's text.
+	Content pulumi.StringPtrInput `pulumi:"content"`
+	// Set for a script the skill tells the agent to run: the worker restores the executable bit when it writes the folder.
+	Executable pulumi.BoolPtrInput `pulumi:"executable"`
+	// Path relative to the skill folder, e.g. `references/rollback.md` or `scripts/deploy.sh`. Must not be absolute, contain `..`, or be `SKILL.md`.
+	Path pulumi.StringInput `pulumi:"path"`
+}
+
+func (SkillResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SkillResource)(nil)).Elem()
+}
+
+func (i SkillResourceArgs) ToSkillResourceOutput() SkillResourceOutput {
+	return i.ToSkillResourceOutputWithContext(context.Background())
+}
+
+func (i SkillResourceArgs) ToSkillResourceOutputWithContext(ctx context.Context) SkillResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SkillResourceOutput)
+}
+
+// SkillResourceArrayInput is an input type that accepts SkillResourceArray and SkillResourceArrayOutput values.
+// You can construct a concrete instance of `SkillResourceArrayInput` via:
+//
+//	SkillResourceArray{ SkillResourceArgs{...} }
+type SkillResourceArrayInput interface {
+	pulumi.Input
+
+	ToSkillResourceArrayOutput() SkillResourceArrayOutput
+	ToSkillResourceArrayOutputWithContext(context.Context) SkillResourceArrayOutput
+}
+
+type SkillResourceArray []SkillResourceInput
+
+func (SkillResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SkillResource)(nil)).Elem()
+}
+
+func (i SkillResourceArray) ToSkillResourceArrayOutput() SkillResourceArrayOutput {
+	return i.ToSkillResourceArrayOutputWithContext(context.Background())
+}
+
+func (i SkillResourceArray) ToSkillResourceArrayOutputWithContext(ctx context.Context) SkillResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SkillResourceArrayOutput)
+}
+
+type SkillResourceOutput struct{ *pulumi.OutputState }
+
+func (SkillResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SkillResource)(nil)).Elem()
+}
+
+func (o SkillResourceOutput) ToSkillResourceOutput() SkillResourceOutput {
+	return o
+}
+
+func (o SkillResourceOutput) ToSkillResourceOutputWithContext(ctx context.Context) SkillResourceOutput {
+	return o
+}
+
+// The file's text.
+func (o SkillResourceOutput) Content() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SkillResource) *string { return v.Content }).(pulumi.StringPtrOutput)
+}
+
+// Set for a script the skill tells the agent to run: the worker restores the executable bit when it writes the folder.
+func (o SkillResourceOutput) Executable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SkillResource) *bool { return v.Executable }).(pulumi.BoolPtrOutput)
+}
+
+// Path relative to the skill folder, e.g. `references/rollback.md` or `scripts/deploy.sh`. Must not be absolute, contain `..`, or be `SKILL.md`.
+func (o SkillResourceOutput) Path() pulumi.StringOutput {
+	return o.ApplyT(func(v SkillResource) string { return v.Path }).(pulumi.StringOutput)
+}
+
+type SkillResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (SkillResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SkillResource)(nil)).Elem()
+}
+
+func (o SkillResourceArrayOutput) ToSkillResourceArrayOutput() SkillResourceArrayOutput {
+	return o
+}
+
+func (o SkillResourceArrayOutput) ToSkillResourceArrayOutputWithContext(ctx context.Context) SkillResourceArrayOutput {
+	return o
+}
+
+func (o SkillResourceArrayOutput) Index(i pulumi.IntInput) SkillResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SkillResource {
+		return vs[0].([]SkillResource)[vs[1].(int)]
+	}).(SkillResourceOutput)
+}
+
 type GetCapabilitiesCapability struct {
 	// The action this capability allows.
 	Allows string `pulumi:"allows"`
@@ -2945,6 +3060,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ReviewWorkflowRepoArrayInput)(nil)).Elem(), ReviewWorkflowRepoArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ReviewWorkflowRepoStatusInput)(nil)).Elem(), ReviewWorkflowRepoStatusArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ReviewWorkflowRepoStatusArrayInput)(nil)).Elem(), ReviewWorkflowRepoStatusArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SkillResourceInput)(nil)).Elem(), SkillResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SkillResourceArrayInput)(nil)).Elem(), SkillResourceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCapabilitiesCapabilityInput)(nil)).Elem(), GetCapabilitiesCapabilityArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCapabilitiesCapabilityArrayInput)(nil)).Elem(), GetCapabilitiesCapabilityArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIntegrationCatalogEntryInput)(nil)).Elem(), GetIntegrationCatalogEntryArgs{})
@@ -2985,6 +3102,8 @@ func init() {
 	pulumi.RegisterOutputType(ReviewWorkflowRepoArrayOutput{})
 	pulumi.RegisterOutputType(ReviewWorkflowRepoStatusOutput{})
 	pulumi.RegisterOutputType(ReviewWorkflowRepoStatusArrayOutput{})
+	pulumi.RegisterOutputType(SkillResourceOutput{})
+	pulumi.RegisterOutputType(SkillResourceArrayOutput{})
 	pulumi.RegisterOutputType(GetCapabilitiesCapabilityOutput{})
 	pulumi.RegisterOutputType(GetCapabilitiesCapabilityArrayOutput{})
 	pulumi.RegisterOutputType(GetIntegrationCatalogEntryOutput{})

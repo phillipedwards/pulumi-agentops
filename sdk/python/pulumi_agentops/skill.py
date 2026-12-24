@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['SkillArgs', 'Skill']
 
@@ -23,6 +25,7 @@ class SkillArgs:
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resources: pulumi.Input[Optional[Sequence[pulumi.Input['SkillResourceArgs']]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a Skill resource.
@@ -31,6 +34,7 @@ class SkillArgs:
         :param pulumi.Input[_builtins.str] description: Free-form description. When `content` carries a front-matter `description`, the control plane derives this field from it instead.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Arbitrary key/value labels used for ABAC scoping.
         :param pulumi.Input[_builtins.str] name: Human-readable skill name. Must be unique within the account.
+        :param pulumi.Input[Sequence[pulumi.Input['SkillResourceArgs']]] resources: The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Free-form tags for organising skills.
         """
         if content is not None:
@@ -41,6 +45,8 @@ class SkillArgs:
             pulumi.set(__self__, "labels", labels)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if resources is not None:
+            pulumi.set(__self__, "resources", resources)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
 
@@ -94,6 +100,18 @@ class SkillArgs:
 
     @_builtins.property
     @pulumi.getter
+    def resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SkillResourceArgs']]]]:
+        """
+        The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
+        """
+        return pulumi.get(self, "resources")
+
+    @resources.setter
+    def resources(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SkillResourceArgs']]]]):
+        pulumi.set(self, "resources", value)
+
+    @_builtins.property
+    @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Free-form tags for organising skills.
@@ -114,6 +132,7 @@ class _SkillState:
                  kind: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resources: pulumi.Input[Optional[Sequence[pulumi.Input['SkillResourceArgs']]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -125,6 +144,7 @@ class _SkillState:
         :param pulumi.Input[_builtins.str] kind: Skill kind. Terraform-managed skills are always `authored`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Arbitrary key/value labels used for ABAC scoping.
         :param pulumi.Input[_builtins.str] name: Human-readable skill name. Must be unique within the account.
+        :param pulumi.Input[Sequence[pulumi.Input['SkillResourceArgs']]] resources: The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Free-form tags for organising skills.
         :param pulumi.Input[_builtins.str] updated_at: Last-update timestamp.
         """
@@ -140,6 +160,8 @@ class _SkillState:
             pulumi.set(__self__, "labels", labels)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if resources is not None:
+            pulumi.set(__self__, "resources", resources)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if updated_at is not None:
@@ -219,6 +241,18 @@ class _SkillState:
 
     @_builtins.property
     @pulumi.getter
+    def resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SkillResourceArgs']]]]:
+        """
+        The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
+        """
+        return pulumi.get(self, "resources")
+
+    @resources.setter
+    def resources(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SkillResourceArgs']]]]):
+        pulumi.set(self, "resources", value)
+
+    @_builtins.property
+    @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Free-form tags for organising skills.
@@ -252,39 +286,11 @@ class Skill(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SkillResourceArgs', 'SkillResourceArgsDict', 'outputs.SkillResource']]]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
         An authored skill in the Skills Registry: a versioned Markdown document an agent can be attached to. Requires the account-level `skills_registry` feature; mutations return 404 while it is disabled.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_agentops as agentops
-
-        # An authored skill: a versioned Markdown document agents can be attached to.
-        # Setting `content` on create publishes version 1; editing it and re-applying
-        # publishes a new version and bumps the computed `content_version`.
-        deploy_runbook = agentops.Skill("deploy_runbook",
-            name="deploy-runbook",
-            description="How to safely roll out a service",
-            content=\"\"\"# Deploy runbook
-
-        Roll out changes in stages, verifying health before widening the blast radius.
-
-        1. Deploy to the canary and watch error rate for 10 minutes.
-        2. If healthy, roll out to 25%, 50%, then 100%.
-        3. On any regression, roll back to the previous version.
-        \"\"\",
-            tags=[
-                "ops",
-                "deploy",
-            ],
-            labels={
-                "team": "platform",
-            })
-        ```
 
         ## Import
 
@@ -303,6 +309,7 @@ class Skill(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Free-form description. When `content` carries a front-matter `description`, the control plane derives this field from it instead.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Arbitrary key/value labels used for ABAC scoping.
         :param pulumi.Input[_builtins.str] name: Human-readable skill name. Must be unique within the account.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SkillResourceArgs', 'SkillResourceArgsDict', 'outputs.SkillResource']]]] resources: The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Free-form tags for organising skills.
         """
         ...
@@ -313,35 +320,6 @@ class Skill(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         An authored skill in the Skills Registry: a versioned Markdown document an agent can be attached to. Requires the account-level `skills_registry` feature; mutations return 404 while it is disabled.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_agentops as agentops
-
-        # An authored skill: a versioned Markdown document agents can be attached to.
-        # Setting `content` on create publishes version 1; editing it and re-applying
-        # publishes a new version and bumps the computed `content_version`.
-        deploy_runbook = agentops.Skill("deploy_runbook",
-            name="deploy-runbook",
-            description="How to safely roll out a service",
-            content=\"\"\"# Deploy runbook
-
-        Roll out changes in stages, verifying health before widening the blast radius.
-
-        1. Deploy to the canary and watch error rate for 10 minutes.
-        2. If healthy, roll out to 25%, 50%, then 100%.
-        3. On any regression, roll back to the previous version.
-        \"\"\",
-            tags=[
-                "ops",
-                "deploy",
-            ],
-            labels={
-                "team": "platform",
-            })
-        ```
 
         ## Import
 
@@ -373,6 +351,7 @@ class Skill(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SkillResourceArgs', 'SkillResourceArgsDict', 'outputs.SkillResource']]]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -387,6 +366,7 @@ class Skill(pulumi.CustomResource):
             __props__.__dict__["description"] = description
             __props__.__dict__["labels"] = labels
             __props__.__dict__["name"] = name
+            __props__.__dict__["resources"] = resources
             __props__.__dict__["tags"] = tags
             __props__.__dict__["content_version"] = None
             __props__.__dict__["kind"] = None
@@ -407,6 +387,7 @@ class Skill(pulumi.CustomResource):
             kind: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            resources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SkillResourceArgs', 'SkillResourceArgsDict', 'outputs.SkillResource']]]]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> 'Skill':
         """
@@ -422,6 +403,7 @@ class Skill(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] kind: Skill kind. Terraform-managed skills are always `authored`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Arbitrary key/value labels used for ABAC scoping.
         :param pulumi.Input[_builtins.str] name: Human-readable skill name. Must be unique within the account.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SkillResourceArgs', 'SkillResourceArgsDict', 'outputs.SkillResource']]]] resources: The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Free-form tags for organising skills.
         :param pulumi.Input[_builtins.str] updated_at: Last-update timestamp.
         """
@@ -435,6 +417,7 @@ class Skill(pulumi.CustomResource):
         __props__.__dict__["kind"] = kind
         __props__.__dict__["labels"] = labels
         __props__.__dict__["name"] = name
+        __props__.__dict__["resources"] = resources
         __props__.__dict__["tags"] = tags
         __props__.__dict__["updated_at"] = updated_at
         return Skill(resource_name, opts=opts, __props__=__props__)
@@ -486,6 +469,14 @@ class Skill(pulumi.CustomResource):
         Human-readable skill name. Must be unique within the account.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def resources(self) -> pulumi.Output[Optional[Sequence['outputs.SkillResource']]]:
+        """
+        The rest of the skill folder: the `references/`, `assets/` and `scripts/` files `content` links to. Each `path` is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with `content` as one version, so a change to either publishes a new one.
+        """
+        return pulumi.get(self, "resources")
 
     @_builtins.property
     @pulumi.getter

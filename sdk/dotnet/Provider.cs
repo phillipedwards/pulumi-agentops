@@ -25,7 +25,7 @@ namespace Pulumi.Agentops
         public Output<string?> ApiKey { get; private set; } = null!;
 
         /// <summary>
-        /// AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted.
+        /// AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane.
         /// </summary>
         [Output("endpoint")]
         public Output<string?> Endpoint { get; private set; } = null!;
@@ -86,7 +86,7 @@ namespace Pulumi.Agentops
         }
 
         /// <summary>
-        /// AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted.
+        /// AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane.
         /// </summary>
         [Input("endpoint")]
         public Input<string>? Endpoint { get; set; }

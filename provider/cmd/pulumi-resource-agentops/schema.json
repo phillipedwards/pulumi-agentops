@@ -61,7 +61,7 @@
             },
             "endpoint": {
                 "type": "string",
-                "description": "AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted.",
+                "description": "AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane.",
                 "defaultInfo": {
                     "environment": [
                         "AGENTOPS_ENDPOINT"
@@ -395,6 +395,35 @@
                 }
             }
         },
+        "agentops:index/SkillResource:SkillResource": {
+            "properties": {
+                "content": {
+                    "type": "string",
+                    "description": "The file's text.\n"
+                },
+                "executable": {
+                    "type": "boolean",
+                    "description": "Set for a script the skill tells the agent to run: the worker restores the executable bit when it writes the folder.\n"
+                },
+                "path": {
+                    "type": "string",
+                    "description": "Path relative to the skill folder, e.g. `references/rollback.md` or `scripts/deploy.sh`. Must not be absolute, contain `..`, or be `SKILL.md`.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "path"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "content",
+                        "executable",
+                        "path"
+                    ]
+                }
+            }
+        },
         "agentops:index/getCapabilitiesCapability:getCapabilitiesCapability": {
             "properties": {
                 "allows": {
@@ -707,7 +736,7 @@
             },
             "endpoint": {
                 "type": "string",
-                "description": "AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted."
+                "description": "AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane."
             }
         },
         "inputProperties": {
@@ -723,7 +752,7 @@
             },
             "endpoint": {
                 "type": "string",
-                "description": "AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted.",
+                "description": "AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane.",
                 "defaultInfo": {
                     "environment": [
                         "AGENTOPS_ENDPOINT"
@@ -4361,7 +4390,7 @@
             }
         },
         "agentops:index/skill:Skill": {
-            "description": "An authored skill in the Skills Registry: a versioned Markdown document an agent can be attached to. Requires the account-level \u003cspan pulumi-lang-nodejs=\"`skillsRegistry`\" pulumi-lang-dotnet=\"`SkillsRegistry`\" pulumi-lang-go=\"`skillsRegistry`\" pulumi-lang-python=\"`skills_registry`\" pulumi-lang-yaml=\"`skillsRegistry`\" pulumi-lang-java=\"`skillsRegistry`\" pulumi-lang-hcl=\"`skills_registry`\"\u003e`skillsRegistry`\u003c/span\u003e feature; mutations return 404 while it is disabled.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as agentops from \"@phillipedwards/pulumi-agentops\";\n\n// An authored skill: a versioned Markdown document agents can be attached to.\n// Setting `content` on create publishes version 1; editing it and re-applying\n// publishes a new version and bumps the computed `content_version`.\nconst deployRunbook = new agentops.Skill(\"deploy_runbook\", {\n    name: \"deploy-runbook\",\n    description: \"How to safely roll out a service\",\n    content: `# Deploy runbook\n\nRoll out changes in stages, verifying health before widening the blast radius.\n\n1. Deploy to the canary and watch error rate for 10 minutes.\n2. If healthy, roll out to 25%, 50%, then 100%.\n3. On any regression, roll back to the previous version.\n`,\n    tags: [\n        \"ops\",\n        \"deploy\",\n    ],\n    labels: {\n        team: \"platform\",\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_agentops as agentops\n\n# An authored skill: a versioned Markdown document agents can be attached to.\n# Setting `content` on create publishes version 1; editing it and re-applying\n# publishes a new version and bumps the computed `content_version`.\ndeploy_runbook = agentops.Skill(\"deploy_runbook\",\n    name=\"deploy-runbook\",\n    description=\"How to safely roll out a service\",\n    content=\"\"\"# Deploy runbook\n\nRoll out changes in stages, verifying health before widening the blast radius.\n\n1. Deploy to the canary and watch error rate for 10 minutes.\n2. If healthy, roll out to 25%, 50%, then 100%.\n3. On any regression, roll back to the previous version.\n\"\"\",\n    tags=[\n        \"ops\",\n        \"deploy\",\n    ],\n    labels={\n        \"team\": \"platform\",\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Agentops = Pulumi.Agentops;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // An authored skill: a versioned Markdown document agents can be attached to.\n    // Setting `content` on create publishes version 1; editing it and re-applying\n    // publishes a new version and bumps the computed `content_version`.\n    var deployRunbook = new Agentops.Skill(\"deploy_runbook\", new()\n    {\n        Name = \"deploy-runbook\",\n        Description = \"How to safely roll out a service\",\n        Content = @\"# Deploy runbook\n\nRoll out changes in stages, verifying health before widening the blast radius.\n\n1. Deploy to the canary and watch error rate for 10 minutes.\n2. If healthy, roll out to 25%, 50%, then 100%.\n3. On any regression, roll back to the previous version.\n\",\n        Tags = new[]\n        {\n            \"ops\",\n            \"deploy\",\n        },\n        Labels = \n        {\n            { \"team\", \"platform\" },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/phillipedwards/pulumi-agentops/sdk/go/agentops\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// An authored skill: a versioned Markdown document agents can be attached to.\n\t\t// Setting `content` on create publishes version 1; editing it and re-applying\n\t\t// publishes a new version and bumps the computed `content_version`.\n\t\t_, err := agentops.NewSkill(ctx, \"deploy_runbook\", \u0026agentops.SkillArgs{\n\t\t\tName:        pulumi.String(\"deploy-runbook\"),\n\t\t\tDescription: pulumi.String(\"How to safely roll out a service\"),\n\t\t\tContent: pulumi.String(`# Deploy runbook\n\nRoll out changes in stages, verifying health before widening the blast radius.\n\n1. Deploy to the canary and watch error rate for 10 minutes.\n2. If healthy, roll out to 25%, 50%, then 100%.\n3. On any regression, roll back to the previous version.\n`),\n\t\t\tTags: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"ops\"),\n\t\t\t\tpulumi.String(\"deploy\"),\n\t\t\t},\n\t\t\tLabels: pulumi.StringMap{\n\t\t\t\t\"team\": pulumi.String(\"platform\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    agentops = {\n      source = \"pulumi/agentops\"\n    }\n  }\n}\n\n# An authored skill: a versioned Markdown document agents can be attached to.\n# Setting `content` on create publishes version 1; editing it and re-applying\n# publishes a new version and bumps the computed `content_version`.\nresource \"agentops_skill\" \"deploy_runbook\" {\n  name        = \"deploy-runbook\"\n  description = \"How to safely roll out a service\"\n  content     = \"# Deploy runbook\\n\\nRoll out changes in stages, verifying health before widening the blast radius.\\n\\n1. Deploy to the canary and watch error rate for 10 minutes.\\n2. If healthy, roll out to 25%, 50%, then 100%.\\n3. On any regression, roll back to the previous version.\\n\"\n  tags        = [\"ops\", \"deploy\"]\n  labels = {\n    \"team\" = \"platform\"\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.agentops.Skill;\nimport com.pulumi.agentops.SkillArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        // An authored skill: a versioned Markdown document agents can be attached to.\n        // Setting `content` on create publishes version 1; editing it and re-applying\n        // publishes a new version and bumps the computed `content_version`.\n        var deployRunbook = new Skill(\"deployRunbook\", SkillArgs.builder()\n            .name(\"deploy-runbook\")\n            .description(\"How to safely roll out a service\")\n            .content(\"\"\"\n# Deploy runbook\n\nRoll out changes in stages, verifying health before widening the blast radius.\n\n1. Deploy to the canary and watch error rate for 10 minutes.\n2. If healthy, roll out to 25%, 50%, then 100%.\n3. On any regression, roll back to the previous version.\n            \"\"\")\n            .tags(            \n                \"ops\",\n                \"deploy\")\n            .labels(Map.of(\"team\", \"platform\"))\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  # An authored skill: a versioned Markdown document agents can be attached to.\n  # Setting `content` on create publishes version 1; editing it and re-applying\n  # publishes a new version and bumps the computed `content_version`.\n  deployRunbook:\n    type: agentops:Skill\n    name: deploy_runbook\n    properties:\n      name: deploy-runbook\n      description: How to safely roll out a service\n      content: |\n        # Deploy runbook\n\n        Roll out changes in stages, verifying health before widening the blast radius.\n\n        1. Deploy to the canary and watch error rate for 10 minutes.\n        2. If healthy, roll out to 25%, 50%, then 100%.\n        3. On any regression, roll back to the previous version.\n      tags:\n        - ops\n        - deploy\n      labels:\n        team: platform\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nSkills are imported by their id.\n\n```sh\n$ pulumi import agentops:index/skill:Skill deploy_runbook skl_01hxyz\n```\n\n",
+            "description": "An authored skill in the Skills Registry: a versioned Markdown document an agent can be attached to. Requires the account-level \u003cspan pulumi-lang-nodejs=\"`skillsRegistry`\" pulumi-lang-dotnet=\"`SkillsRegistry`\" pulumi-lang-go=\"`skillsRegistry`\" pulumi-lang-python=\"`skills_registry`\" pulumi-lang-yaml=\"`skillsRegistry`\" pulumi-lang-java=\"`skillsRegistry`\" pulumi-lang-hcl=\"`skills_registry`\"\u003e`skillsRegistry`\u003c/span\u003e feature; mutations return 404 while it is disabled.\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nSkills are imported by their id.\n\n```sh\n$ pulumi import agentops:index/skill:Skill deploy_runbook skl_01hxyz\n```\n\n",
             "properties": {
                 "content": {
                     "type": "string",
@@ -4389,6 +4418,13 @@
                 "name": {
                     "type": "string",
                     "description": "Human-readable skill name. Must be unique within the account.\n"
+                },
+                "resources": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/agentops:index/SkillResource:SkillResource"
+                    },
+                    "description": "The rest of the skill folder: the `references/`, `assets/` and `scripts/` files \u003cspan pulumi-lang-nodejs=\"`content`\" pulumi-lang-dotnet=\"`Content`\" pulumi-lang-go=\"`content`\" pulumi-lang-python=\"`content`\" pulumi-lang-yaml=\"`content`\" pulumi-lang-java=\"`content`\" pulumi-lang-hcl=\"`content`\"\u003e`content`\u003c/span\u003e links to. Each \u003cspan pulumi-lang-nodejs=\"`path`\" pulumi-lang-dotnet=\"`Path`\" pulumi-lang-go=\"`path`\" pulumi-lang-python=\"`path`\" pulumi-lang-yaml=\"`path`\" pulumi-lang-java=\"`path`\" pulumi-lang-hcl=\"`path`\"\u003e`path`\u003c/span\u003e is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with \u003cspan pulumi-lang-nodejs=\"`content`\" pulumi-lang-dotnet=\"`Content`\" pulumi-lang-go=\"`content`\" pulumi-lang-python=\"`content`\" pulumi-lang-yaml=\"`content`\" pulumi-lang-java=\"`content`\" pulumi-lang-hcl=\"`content`\"\u003e`content`\u003c/span\u003e as one version, so a change to either publishes a new one.\n"
                 },
                 "tags": {
                     "type": "array",
@@ -4432,6 +4468,13 @@
                     "type": "string",
                     "description": "Human-readable skill name. Must be unique within the account.\n"
                 },
+                "resources": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/agentops:index/SkillResource:SkillResource"
+                    },
+                    "description": "The rest of the skill folder: the `references/`, `assets/` and `scripts/` files \u003cspan pulumi-lang-nodejs=\"`content`\" pulumi-lang-dotnet=\"`Content`\" pulumi-lang-go=\"`content`\" pulumi-lang-python=\"`content`\" pulumi-lang-yaml=\"`content`\" pulumi-lang-java=\"`content`\" pulumi-lang-hcl=\"`content`\"\u003e`content`\u003c/span\u003e links to. Each \u003cspan pulumi-lang-nodejs=\"`path`\" pulumi-lang-dotnet=\"`Path`\" pulumi-lang-go=\"`path`\" pulumi-lang-python=\"`path`\" pulumi-lang-yaml=\"`path`\" pulumi-lang-java=\"`path`\" pulumi-lang-hcl=\"`path`\"\u003e`path`\u003c/span\u003e is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with \u003cspan pulumi-lang-nodejs=\"`content`\" pulumi-lang-dotnet=\"`Content`\" pulumi-lang-go=\"`content`\" pulumi-lang-python=\"`content`\" pulumi-lang-yaml=\"`content`\" pulumi-lang-java=\"`content`\" pulumi-lang-hcl=\"`content`\"\u003e`content`\u003c/span\u003e as one version, so a change to either publishes a new one.\n"
+                },
                 "tags": {
                     "type": "array",
                     "items": {
@@ -4469,6 +4512,13 @@
                     "name": {
                         "type": "string",
                         "description": "Human-readable skill name. Must be unique within the account.\n"
+                    },
+                    "resources": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/agentops:index/SkillResource:SkillResource"
+                        },
+                        "description": "The rest of the skill folder: the `references/`, `assets/` and `scripts/` files \u003cspan pulumi-lang-nodejs=\"`content`\" pulumi-lang-dotnet=\"`Content`\" pulumi-lang-go=\"`content`\" pulumi-lang-python=\"`content`\" pulumi-lang-yaml=\"`content`\" pulumi-lang-java=\"`content`\" pulumi-lang-hcl=\"`content`\"\u003e`content`\u003c/span\u003e links to. Each \u003cspan pulumi-lang-nodejs=\"`path`\" pulumi-lang-dotnet=\"`Path`\" pulumi-lang-go=\"`path`\" pulumi-lang-python=\"`path`\" pulumi-lang-yaml=\"`path`\" pulumi-lang-java=\"`path`\" pulumi-lang-hcl=\"`path`\"\u003e`path`\u003c/span\u003e is relative to the skill folder and is exactly the path written in the SKILL.md body, so an agent finds the file where its own instructions say it is. Published together with \u003cspan pulumi-lang-nodejs=\"`content`\" pulumi-lang-dotnet=\"`Content`\" pulumi-lang-go=\"`content`\" pulumi-lang-python=\"`content`\" pulumi-lang-yaml=\"`content`\" pulumi-lang-java=\"`content`\" pulumi-lang-hcl=\"`content`\"\u003e`content`\u003c/span\u003e as one version, so a change to either publishes a new one.\n"
                     },
                     "tags": {
                         "type": "array",

@@ -20,7 +20,7 @@ type Provider struct {
 
 	// AgentOps API key used as a Bearer token. May also be set via the `AGENTOPS_API_KEY` environment variable.
 	ApiKey pulumi.StringPtrOutput `pulumi:"apiKey"`
-	// AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted.
+	// AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane.
 	Endpoint pulumi.StringPtrOutput `pulumi:"endpoint"`
 }
 
@@ -60,7 +60,7 @@ func NewProvider(ctx *pulumi.Context,
 type providerArgs struct {
 	// AgentOps API key used as a Bearer token. May also be set via the `AGENTOPS_API_KEY` environment variable.
 	ApiKey *string `pulumi:"apiKey"`
-	// AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted.
+	// AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane.
 	Endpoint *string `pulumi:"endpoint"`
 }
 
@@ -68,7 +68,7 @@ type providerArgs struct {
 type ProviderArgs struct {
 	// AgentOps API key used as a Bearer token. May also be set via the `AGENTOPS_API_KEY` environment variable.
 	ApiKey pulumi.StringPtrInput
-	// AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted.
+	// AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane.
 	Endpoint pulumi.StringPtrInput
 }
 
@@ -137,7 +137,7 @@ func (o ProviderOutput) ApiKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.ApiKey }).(pulumi.StringPtrOutput)
 }
 
-// AgentOps control-plane base URL. Defaults to `https://agentops.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Use `https://staging.agentops.komodor.com` for staging or your own URL for self-hosted.
+// AgentOps control-plane base URL. Defaults to `https://kaop.komodor.com`. May also be set via the `AGENTOPS_ENDPOINT` environment variable. Set it to your own URL for a self-hosted control plane.
 func (o ProviderOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.Endpoint }).(pulumi.StringPtrOutput)
 }
