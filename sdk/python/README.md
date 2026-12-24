@@ -14,10 +14,16 @@ The Node.js (JavaScript/TypeScript) SDK is published to npm:
 npm install @phillipedwards/pulumi-agentops     # or: yarn add @phillipedwards/pulumi-agentops
 ```
 
+The Python SDK is published to PyPI:
+
+```bash
+pip install pulumi-agentops
+```
+
 Pulumi downloads the provider plugin from this repository's
 [GitHub releases](https://github.com/phillipedwards/pulumi-agentops/releases) automatically.
 
-The Python, Go, and .NET SDKs are not published to a package registry. See
+The Go and .NET SDKs are not published to a package registry. See
 [Local development](#local-development) to build them from source.
 
 ## Configuration
