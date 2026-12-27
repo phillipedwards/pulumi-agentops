@@ -108,6 +108,12 @@ func Provider() tfbridge.ProviderInfo {
 			RespectSchemaVersion: true,
 		},
 		CSharp: &tfbridge.CSharpInfo{
+			// The codegen default would be "Pulumi.Agentops", but "Pulumi.*" package IDs on NuGet
+			// belong to Pulumi. These two settings make the ID "Menards.Pulumi.AgentOps" instead.
+			RootNamespace: "Menards.Pulumi",
+			Namespaces: map[string]string{
+				mainPkg: "AgentOps",
+			},
 			// RespectSchemaVersion ensures the SDK is generated linking to the correct version of the provider.
 			RespectSchemaVersion: true,
 			// Use a wildcard import so NuGet will prefer the latest possible version.

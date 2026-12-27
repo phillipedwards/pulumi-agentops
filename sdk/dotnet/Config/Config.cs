@@ -4,7 +4,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Pulumi.Agentops
+namespace Menards.Pulumi.AgentOps
 {
     public static class Config
     {

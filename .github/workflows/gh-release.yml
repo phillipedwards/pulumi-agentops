@@ -1,12 +1,13 @@
 # Publishes a GitHub Release with prebuilt provider binaries when a vX.Y.Z tag is pushed, then
-# publishes the generated Node.js SDK to npmjs, the generated Python SDK to PyPI, and the generated
-# Go SDK as an sdk/vX.Y.Z tag.
+# publishes the generated Node.js SDK to npmjs, the generated Python SDK to PyPI, the generated .NET
+# SDK to NuGet, and the generated Go SDK as an sdk/vX.Y.Z tag.
 #
 # Unlike the release workflows pulumi/ci-mgmt generates, this workflow does not depend on Pulumi's
 # internal ESC/OIDC secrets or their PyPI/NuGet credentials. It needs no repo secrets at all: the
-# GitHub Release uses the default GITHUB_TOKEN, and npm and PyPI publishing authenticate via trusted
-# publishing (OIDC) against the publishers configured on npmjs.com and pypi.org for this repo and
-# this workflow file. Consumers install the plugin from the GitHub release, e.g.
+# GitHub Release uses the default GITHUB_TOKEN, and npm, PyPI and NuGet publishing authenticate via
+# trusted publishing (OIDC) against the publishers configured on npmjs.com, pypi.org and nuget.org for
+# this repo and this workflow file. The NUGET_USER repo variable names the nuget.org account that owns
+# the policy. Consumers install the plugin from the GitHub release, e.g.
 # `pulumi plugin install resource agentops <version> --server github://api.github.com/phillipedwards/pulumi-agentops`.
 name: gh-release
 
@@ -24,7 +25,7 @@ on:
 
 permissions:
   contents: write
-  # Required for npm and PyPI trusted publishing: each publish step exchanges this job's OIDC token
+  # Required for npm, PyPI and NuGet trusted publishing: each publish step exchanges this job's OIDC token
   # for a short-lived registry credential. Provenance attestation is generated off the same token.
   id-token: write
 
@@ -173,6 +174,29 @@ jobs:
           packages-dir: sdk/python/bin/dist
           # PyPI versions are immutable, so let a re-run release get past an earlier upload.
           skip-existing: true
+
+      # `make build_dotnet` regenerates the SDK at PROVIDER_VERSION and packs it into
+      # sdk/dotnet/bin/Debug. This runs before the Go steps because the package records the commit it
+      # was built from, and the Go steps add a commit that isn't on main.
+      - name: Build .NET SDK
+        run: make build_dotnet
+
+      # Exchanges the job's OIDC token for an API key that lasts an hour, so it runs right before the push.
+      - name: Log in to NuGet
+        id: nuget
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Publish .NET SDK to NuGet
+        env:
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
+        # NuGet versions are immutable, so let a re-run release get past an earlier upload.
+        run: |
+          dotnet nuget push "sdk/dotnet/bin/Debug/Menards.Pulumi.AgentOps.$PROVIDER_VERSION.nupkg" \
+            --api-key "$NUGET_API_KEY" \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate
 
       - name: Build Go SDK
         run: make build_go
