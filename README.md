@@ -26,11 +26,14 @@ The Go SDK is published as a Go module:
 go get github.com/phillipedwards/pulumi-agentops/sdk/go/agentops
 ```
 
+The .NET SDK is published to NuGet:
+
+```bash
+dotnet add package Menards.Pulumi.AgentOps
+```
+
 Pulumi downloads the provider plugin from this repository's
 [GitHub releases](https://github.com/phillipedwards/pulumi-agentops/releases) automatically.
-
-The .NET SDK is not published to a package registry. See
-[Local development](#local-development) to build it from source.
 
 ## Configuration
 
