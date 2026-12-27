@@ -12,7 +12,7 @@
     "attribution": "This Pulumi package is based on the [`agentops` Terraform Provider](https://github.com/komodorio/terraform-provider-agentops).",
     "repository": "https://github.com/phillipedwards/pulumi-agentops",
     "pluginDownloadURL": "https://github.com/phillipedwards/pulumi-agentops/releases/download/v${VERSION}/",
-    "publisher": "Komodor",
+    "publisher": "Phillip Edwards",
     "meta": {
         "moduleFormat": "(.*)(?:/[^/]*)"
     },

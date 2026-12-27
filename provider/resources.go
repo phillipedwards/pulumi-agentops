@@ -55,7 +55,7 @@ func Provider() tfbridge.ProviderInfo {
 		Name:              "agentops",
 		Version:           version.Version,
 		DisplayName:       "AgentOps",
-		Publisher:         "Komodor",
+		Publisher:         "Phillip Edwards",
 		Description:       "A Pulumi package for creating and managing Komodor AgentOps resources.",
 		Keywords:          []string{"agentops", "komodor", "category/cloud"},
 		License:           "Apache-2.0",

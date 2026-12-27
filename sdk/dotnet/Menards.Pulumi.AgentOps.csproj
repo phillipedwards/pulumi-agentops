@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <Authors>Komodor</Authors>
-    <Company>Komodor</Company>
+    <Authors>Phillip Edwards</Authors>
+    <Company>Phillip Edwards</Company>
     <Description>A Pulumi package for creating and managing Komodor AgentOps resources.</Description>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageProjectUrl>https://komodor.com</PackageProjectUrl>
